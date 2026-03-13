@@ -1,66 +1,22 @@
-## Foundry
+# DisputeResolution
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+Arbitration layer for contested AgentCommerceHub jobs.
 
-Foundry consists of:
+**Deployed on Base:** `0x3cd44b0335b030A9ADa0cC9448cB373fC9c3A80C`
+**Deploy tx:** `0xb84e4ae840367e456e24c80a880dd6cc2739ae0331f169e87863803f712ab20c`
+**Verified:** Sourcify exact_match ✓
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+## How it works
 
-## Documentation
+Staked arbitrators vote to uphold or overturn job outcomes after completion.
 
-https://book.getfoundry.sh/
+- Arbitrators stake ≥ 0.01 ETH to become eligible voters
+- Anyone can open a dispute within **48h** of job settlement — requires 0.005 ETH bond
+- **24h voting window** — minimum 3 arbitrator votes required
+- **Uphold**: challenger loses 50% of bond → treasury
+- **Overturn**: challenger gets bond + 10% reward from arbitrator pool
+- Arbitrators cannot unstake during active votes
 
-## Usage
+**20 tests, 0 failures.**
 
-### Build
-
-```shell
-$ forge build
-```
-
-### Test
-
-```shell
-$ forge test
-```
-
-### Format
-
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+Built for The Synthesis hackathon — github.com/deluagent
